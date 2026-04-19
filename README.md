@@ -4,65 +4,97 @@
 
 ## Tech Stack
 
-| Layer    | Technology                         |
-| -------- | ---------------------------------- |
-| Frontend | React · TypeScript · Vite · ShadCN |
-| Backend  | Django · Django REST Framework     |
-| Database | PostgreSQL 16 · PostGIS 3.4        |
-| Infra    | Docker Compose                     |
+| Layer    | Technology                       |
+| -------- | -------------------------------- |
+| Frontend | React · TypeScript · Vite        |
+| Backend  | Django · Django REST Framework   |
+| Database | SQLite (dev) / PostgreSQL (prod) |
 
 ## Quick Start
 
+### Backend
+
 ```bash
-# 1. Clone and enter the repo
-git clone <repo-url> && cd fairway-iq
+cd backend
+python -m venv .venv
 
-# 2. Copy environment variables
-cp .env.example .env
+# Windows
+.venv\Scripts\activate
 
-# 3. Start all services
-docker compose up
+# macOS/Linux
+source .venv/bin/activate
 
-# 4. Open in browser
-#    Frontend → http://localhost:5173
-#    Backend  → http://localhost:8000
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
+
+Backend runs at **http://localhost:8000**
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs at **http://localhost:5173**
+
+### Verify connectivity
+
+Open http://localhost:5173 — you should see the message "Hello from Django" fetched from the backend API.
 
 ## Project Structure
 
 ```
 fairway-iq/
-├── frontend/          # React + TypeScript + Vite + ShadCN
-├── backend/           # Django + Python
-├── specs/             # Project specifications & phase docs
-├── docker-compose.yml # Multi-service orchestration
-├── .editorconfig      # Editor formatting rules
-├── .env.example       # Environment variable template
+├── backend/
+│   ├── config/        # Django project settings, urls, wsgi/asgi
+│   ├── api/           # DRF API app (views, urls, models, tests)
+│   ├── manage.py
+│   ├── requirements.txt
+│   └── .env
+├── frontend/
+│   ├── src/
+│   │   ├── api/       # API client (fetch wrapper)
+│   │   ├── types/     # TypeScript type definitions
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── .env
+├── specs/             # Project specifications
+├── .editorconfig
+├── .env.example
 └── README.md
 ```
 
-## Development Workflow
+## API Endpoints
 
-1. **Database** — PostgreSQL + PostGIS runs in Docker on port `5432`.
-2. **Backend** — Django dev server on port `8000` with hot-reload via volume mount.
-3. **Frontend** — Vite dev server on port `5173` with HMR.
+| Method | Path          | Description          |
+| ------ | ------------- | -------------------- |
+| GET    | `/api/hello/` | Health/demo endpoint |
 
-Start everything with `docker compose up` or run services individually:
+## Environment Variables
 
-```bash
-docker compose up db        # Database only
-docker compose up backend   # Backend + DB
-docker compose up frontend  # Frontend + Backend + DB
-```
+### Backend (`backend/.env`)
+
+| Variable        | Default                | Description          |
+| --------------- | ---------------------- | -------------------- |
+| `DEBUG`         | `True`                 | Django debug mode    |
+| `SECRET_KEY`    | (insecure dev default) | Django secret key    |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1`  | Allowed host headers |
+
+### Frontend (`frontend/.env`)
+
+| Variable            | Default                 | Description     |
+| ------------------- | ----------------------- | --------------- |
+| `VITE_API_BASE_URL` | `http://localhost:8000` | Backend API URL |
 
 ## Specs & Documentation
 
-Detailed project specifications live in the [`specs/`](./specs/) directory:
-
-- [Overview](./specs/001-initial-creation/overview.md)
-- [Phase 1 — Monorepo Setup](./specs/001-initial-creation/phase-1-monorepo-setup.md)
-- [Phase 2 — Frontend Foundation](./specs/001-initial-creation/phase-2-frontend-foundation.md)
-- [Phase 3 — Backend Foundation](./specs/001-initial-creation/phase-3-backend-foundation.md)
-- [Phase 4 — Database Setup](./specs/001-initial-creation/phase-4-database-setup.md)
-- [Phase 5 — Dev Environment](./specs/001-initial-creation/phase-5-dev-environment.md)
-- [Phase 6 — CI/CD](./specs/001-initial-creation/phase-6-ci-cd.md)
+Detailed project specifications live in the [`specs/`](./specs/) directory.
