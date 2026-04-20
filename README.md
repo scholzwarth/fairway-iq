@@ -16,7 +16,7 @@
 
 ```bash
 cd backend
-python -m venv .venv
+py -m venv .venv
 
 # Windows
 .venv\Scripts\activate
