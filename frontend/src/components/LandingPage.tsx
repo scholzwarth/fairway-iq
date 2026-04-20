@@ -1,4 +1,11 @@
-import { BarChart3, Map, Trophy, TrendingUp, ChevronRight, Star } from "lucide-react";
+import {
+  BarChart3,
+  Map,
+  Trophy,
+  TrendingUp,
+  ChevronRight,
+  Star,
+} from "lucide-react";
 
 const features = [
   {
@@ -58,14 +65,14 @@ export default function LandingPage() {
             </span>
 
             <h1 className="max-w-4xl text-5xl font-extrabold tracking-tight text-primary-foreground sm:text-6xl lg:text-7xl">
-              Master{" "}
-              <span className="text-secondary">Every Round</span>{" "}
-              You Play
+              Master <span className="text-secondary">Every Round</span> You
+              Play
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg text-primary-foreground/75 sm:text-xl">
-              FairwayIQ gives you the insights, stats, and course intelligence that
-              serious golfers use to shave strokes and reach their handicap goals.
+              FairwayIQ gives you the insights, stats, and course intelligence
+              that serious golfers use to shave strokes and reach their handicap
+              goals.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -104,9 +111,16 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col items-center text-center">
-                <dt className="text-3xl font-extrabold text-primary sm:text-4xl">{s.value}</dt>
-                <dd className="mt-1 text-sm font-medium text-muted-foreground">{s.label}</dd>
+              <div
+                key={s.label}
+                className="flex flex-col items-center text-center"
+              >
+                <dt className="text-3xl font-extrabold text-primary sm:text-4xl">
+                  {s.value}
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-muted-foreground">
+                  {s.label}
+                </dd>
               </div>
             ))}
           </dl>
@@ -134,8 +148,12 @@ export default function LandingPage() {
                 <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <f.icon className="size-6" strokeWidth={1.75} />
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-foreground">{f.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{f.description}</p>
+                <h3 className="mb-2 text-lg font-bold text-foreground">
+                  {f.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {f.description}
+                </p>
               </div>
             ))}
           </div>
@@ -149,7 +167,8 @@ export default function LandingPage() {
             Ready to lower your handicap?
           </h2>
           <p className="mt-4 text-lg text-secondary-foreground/75">
-            Join thousands of golfers already using FairwayIQ to play their best golf.
+            Join thousands of golfers already using FairwayIQ to play their best
+            golf.
           </p>
           <a
             href="#signup"
@@ -169,9 +188,24 @@ export default function LandingPage() {
               © {new Date().getFullYear()} FairwayIQ. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-primary-foreground/60">
-              <a href="#" className="hover:text-primary-foreground transition-colors">Privacy</a>
-              <a href="#" className="hover:text-primary-foreground transition-colors">Terms</a>
-              <a href="#" className="hover:text-primary-foreground transition-colors">Contact</a>
+              <a
+                href="#"
+                className="hover:text-primary-foreground transition-colors"
+              >
+                Privacy
+              </a>
+              <a
+                href="#"
+                className="hover:text-primary-foreground transition-colors"
+              >
+                Terms
+              </a>
+              <a
+                href="#"
+                className="hover:text-primary-foreground transition-colors"
+              >
+                Contact
+              </a>
             </div>
           </div>
         </div>

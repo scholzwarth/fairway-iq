@@ -62,7 +62,11 @@ export default function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {mobileOpen ? (
+              <X className="size-5" />
+            ) : (
+              <Menu className="size-5" />
+            )}
           </button>
         </div>
       </div>
@@ -71,7 +75,9 @@ export default function Navbar() {
       <div
         className={cn(
           "md:hidden overflow-hidden transition-all duration-200",
-          mobileOpen ? "max-h-96 border-t border-primary-foreground/10" : "max-h-0"
+          mobileOpen
+            ? "max-h-96 border-t border-primary-foreground/10"
+            : "max-h-0",
         )}
       >
         <div className="flex flex-col gap-0.5 px-4 py-3">
